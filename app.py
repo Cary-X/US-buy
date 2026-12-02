@@ -500,7 +500,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/":
             return self.respond((ROOT / "index.html").read_bytes().replace(b"__TOKEN__", TOKEN.encode()), kind="text/html")
         parsed = urlparse(self.path)
-        if parsed.path in ("/charts.js", "/locale.js", "/tools.js", "/workbench.js", "/indicators.js"):
+        if parsed.path in ("/charts.js", "/locale.js", "/tools.js", "/workbench.js", "/indicators.js", "/button-help.js"):
             return self.respond((ROOT / parsed.path[1:]).read_bytes(), kind="text/javascript")
         if parsed.path == "/api/search":
             try:

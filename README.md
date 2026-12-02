@@ -1,6 +1,6 @@
 # US-buy · 美股策略台
 
-US-buy is a local U.S. equity research and paper-trading workstation. It includes company search, market charts, a synchronized multi-chart workspace, portfolio replay, simulated orders, price alerts, and strategy validation. The interface defaults to English and light mode, with Simplified Chinese and dark mode available.
+US-buy is a local U.S. equity research and paper-trading workstation. It includes company search, market charts, a synchronized multi-chart workspace, portfolio replay, simulated orders, price alerts, and strategy validation. The interface defaults to English and light mode, with Simplified Chinese and dark mode available. Hover over a button or focus it with the keyboard to see its action help.
 
 ## Quick start
 

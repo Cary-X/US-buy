@@ -219,7 +219,7 @@ function saveDrawing(key,shape,svg,project){
 function renderIndicators(){
  $('indicator-active').replaceChildren();
  for(const [i,item] of indicators.entries()){
-  const button=document.createElement('button');button.textContent=item.name+' ×';
+  const button=document.createElement('button');button.textContent=item.name+' ×';button.dataset.help='remove-indicator';
   button.onclick=()=>{indicators.splice(i,1);saveIndicators();};
   $('indicator-active').append(button);
  }
@@ -240,7 +240,7 @@ function addCondition(root,type,value={}){
  }
  row.querySelector('.condition-op').value=type==='alert'?value.direction||'above':value.op||'>=';
  row.querySelector('.condition-value').value=value.level??value.value??'';
- const remove=document.createElement('button');remove.textContent='移除';remove.onclick=()=>row.remove();
+ const remove=document.createElement('button');remove.textContent='移除';remove.dataset.help='remove-condition';remove.onclick=()=>row.remove();
  row.append(remove);root.append(row);translatePage();
 }
 function readConditions(id,type){

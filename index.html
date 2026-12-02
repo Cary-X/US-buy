@@ -12,6 +12,7 @@
 [data-theme="light"] aside{background:#fff}[data-theme="light"] button,[data-theme="light"] input,[data-theme="light"] select{background:#f7f9fc}[data-theme="light"] nav button{background:transparent}[data-theme="light"] button:hover:not(:disabled),[data-theme="light"] nav button.active,[data-theme="light"] tr.pick:hover,[data-theme="light"] tr.selected{background:#e6eefb;color:#18376d;border-color:#b2c7e8}[data-theme="light"] .primary{background:#2756b6;color:#fff}[data-theme="light"] .danger{background:#fff0f3;color:#a62d43;border-color:#edb4bf}
 .search{position:relative;flex:1;min-width:min(235px,100%)}#company-query{width:100%}#search-results{position:absolute;z-index:5;inset:calc(100% + 6px) 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 22px #0002;max-height:350px;overflow:auto;padding:5px}#search-results button{display:block;width:100%;text-align:left;border-color:transparent;margin-bottom:3px}#search-results p{padding:8px}.chart-tools{margin:14px 0}#market-widget{width:100%;height:420px;border:0;display:block}#native-chart{height:330px}.chart-tools .actions{margin:0}#chart-detail{min-height:24px}.grid>div{min-width:0}#ranks{overflow:auto}
 .chart-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}.chart-board .panel{margin:0}.review-chart{position:relative}.review-chart canvas{height:212px}.review-chart svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;color:var(--blue)}.review-chart .hair,.review-chart .hair-horizontal{position:absolute;pointer-events:none}.review-chart .hair{inset:15px auto 29px 0;border-left:1px dashed var(--muted)}.review-chart .hair-horizontal{inset:0 13px auto 61px;border-top:1px dashed var(--muted)}.indicator-panel{height:145px}.rule-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.rule-line input{max-width:130px}.minor{font-size:12px}
+#button-tooltip{position:fixed;z-index:20;max-width:min(280px,calc(100vw - 16px));padding:8px 11px;border:1px solid #3b4b62;border-radius:8px;background:#182638;color:#f5f8ff;box-shadow:0 4px 14px #0003;pointer-events:none;font-size:12px;line-height:1.45} [data-theme="dark"] #button-tooltip{background:#24344b;border-color:#617596}
 </style>
 <aside>
   <div class="brand"><b>↗</b>美股策略台</div>
@@ -124,6 +125,7 @@
 <script src="/tools.js"></script>
 <script src="/indicators.js"></script>
 <script src="/workbench.js"></script>
+<script src="/button-help.js"></script>
 <script>
 const $ = id => document.getElementById(id), token = '__TOKEN__';
 const labels = {rotation:'固定轮动',momentum:'短期动量',reversion:'均值回归',relative:'相对 SPY 强弱',relative_news:'相对强弱 + 事件过滤',cash:'持有现金',hold:'SPY 买入持有',mixed:'按股票混合策略',rules:'自定义规则'};
@@ -296,6 +298,7 @@ async function sync(){
 }
 setupWorkbench();
 setupLocale(render);
+installButtonHelp();
 sync();setInterval(sync,5000);window.addEventListener('resize',render);
 </script>
 </html>

@@ -25,6 +25,7 @@ function setupCompanySearch(api, select) {
     for (const item of matches) {
      const button = document.createElement('button');
      button.type = 'button';
+     button.dataset.help = 'search-result';
      button.textContent = item.symbol + ' · ' + item.name;
      button.onclick = () => pick(item);
      list.append(button);
