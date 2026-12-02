@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US Equities Desk</title>
+<style>
+:root{color-scheme:dark;--bg:#10131a;--panel:#181d27;--line:#2a3242;--muted:#9ba8bd;--ink:#eaf0fa;--blue:#86acff;--green:#64e1b0;--red:#ffa0a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px "Segoe UI","Microsoft YaHei",sans-serif}aside{width:216px;position:fixed;inset:0 auto 0 0;border-right:1px solid var(--line);background:#141923;padding:27px 16px;display:flex;flex-direction:column;gap:8px}main{margin-left:216px;padding:32px;max-width:1600px}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-.04em}h2{font-size:16px}p,.muted,small{color:var(--muted);line-height:1.65}.brand{font-weight:700;font-size:17px;margin-bottom:26px;display:flex;align-items:center;gap:10px}.brand b{display:grid;place-items:center;background:#344e88;color:#e1eaff;border-radius:9px;width:32px;height:32px}button,input,select{font:inherit;border:1px solid var(--line);color:var(--ink);background:#101620;border-radius:8px;padding:9px 12px}button{cursor:pointer}button:hover:not(:disabled),nav button.active{border-color:#5576af;background:#233450}button:disabled{opacity:.42;cursor:default}nav{display:grid;gap:7px}nav button{text-align:left;border-color:transparent;background:none;color:var(--muted)}nav button.active{color:#dce8ff}.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{margin-bottom:22px}.badge{padding:6px 10px;border:1px solid #38547c;background:#1c2b45;border-radius:20px;color:#b9d0ff}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(275px,1fr);gap:15px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:15px}.panel{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:15px;min-width:0}.cards .panel{margin:0}.big{font-size:26px;font-weight:650;margin-top:6px}.mono,.big,td{font-variant-numeric:tabular-nums}.pos{color:var(--green)}.neg{color:var(--red)}.primary{background:#9abbff;color:#111e35;border-color:transparent;font-weight:700}.primary:hover:not(:disabled){background:#bed1ff;color:#111e35}.danger{color:#ffd1d5;border-color:#87545d;background:#3d2633}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}td,th{padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}tr:last-child td{border-bottom:0}tr.pick{cursor:pointer}tr.pick:hover,tr.selected{background:#233049}.chart{width:100%;height:258px;display:block;margin:12px 0 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:15px 0}label{display:grid;gap:7px;color:var(--muted)}label input,label select{width:100%;min-width:0}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.section-title{margin-bottom:12px}.item{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.item:last-child{border:0}.item a{color:var(--blue)}#notice{min-height:22px;margin-bottom:9px;color:var(--blue)}[hidden]{display:none!important}code{white-space:pre-wrap;color:#bdcdef}.sub{margin-top:8px}
+@media(max-width:850px){aside{position:static;width:auto;display:block;padding:14px}nav{display:flex;flex-wrap:wrap}.foot{display:none}.brand{margin-bottom:9px}main{margin:0;padding:16px}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:470px){.cards{grid-template-columns:1fr}.chart{height:210px}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--line:#dce3ef;--muted:#52637b;--ink:#142238;--blue:#234da8;--green:#087550;--red:#a62d43}
+[data-theme="light"] aside{background:#fff}[data-theme="light"] button,[data-theme="light"] input,[data-theme="light"] select{background:#f7f9fc}[data-theme="light"] nav button{background:transparent}[data-theme="light"] button:hover:not(:disabled),[data-theme="light"] nav button.active,[data-theme="light"] tr.pick:hover,[data-theme="light"] tr.selected{background:#e6eefb;color:#18376d;border-color:#b2c7e8}[data-theme="light"] .primary{background:#2756b6;color:#fff}[data-theme="light"] .danger{background:#fff0f3;color:#a62d43;border-color:#edb4bf}
+.search{position:relative;flex:1;min-width:min(235px,100%)}#company-query{width:100%}#search-results{position:absolute;z-index:5;inset:calc(100% + 6px) 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 22px #0002;max-height:350px;overflow:auto;padding:5px}#search-results button{display:block;width:100%;text-align:left;border-color:transparent;margin-bottom:3px}#search-results p{padding:8px}.chart-tools{margin:14px 0}#market-widget{width:100%;height:420px;border:0;display:block}#native-chart{height:330px}.chart-tools .actions{margin:0}#chart-detail{min-height:24px}.grid>div{min-width:0}#ranks{overflow:auto}
+.chart-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}.chart-board .panel{margin:0}.review-chart{position:relative}.review-chart canvas{height:212px}.review-chart svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;color:var(--blue)}.review-chart .hair,.review-chart .hair-horizontal{position:absolute;pointer-events:none}.review-chart .hair{inset:15px auto 29px 0;border-left:1px dashed var(--muted)}.review-chart .hair-horizontal{inset:0 13px auto 61px;border-top:1px dashed var(--muted)}.indicator-panel{height:145px}.rule-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.rule-line input{max-width:130px}.minor{font-size:12px}
+</style>
+<aside>
+  <div class="brand"><b>↗</b>美股策略台</div>
+  <nav aria-label="主导航">
+    <button data-tab="desk" class="active">交易工作台</button>
+    <button data-tab="research">市场研究</button>
+    <button data-tab="multichart">多图与指标</button>
+    <button data-tab="replay">历史回放</button>
+    <button data-tab="risk">组合与提醒</button>
+    <button data-tab="lab">回测与未来情景</button>
+    <button data-tab="events">外部事件</button>
+    <button data-tab="settings">策略与 API</button>
+  </nav>
+  <div class="foot"><small>本地工作区<br>USD · 多股票组合 · 模拟账户</small></div>
+</aside>
+<main>
+<header><div><h1 id="title">交易工作台</h1><p id="subtitle">看行情、比较候选股并管理模拟持仓。</p></div><div class="row"><select id="language" aria-label="Language"><option value="en">English</option><option value="zh-CN">中文</option></select><select id="theme" aria-label="Theme"><option value="light">浅色</option><option value="dark">深色</option></select></div></header>
+<div id="notice" role="status"></div>
+<section id="desk">
+ <div class="cards" id="metrics"></div>
+ <div class="grid">
+  <div>
+   <div class="panel"><div class="row"><h2 id="chart-title">价格走势</h2><button id="add-symbol">加入自选</button></div>
+    <div class="row chart-tools"><div class="search"><input id="company-query" placeholder="搜索公司名称或股票代码" autocomplete="off" aria-label="搜索公司名称或股票代码"><div id="search-results" hidden></div></div>
+     <div class="actions"><select id="chart-kind" aria-label="图表类型"><option value="market">市场 K 线</option><option value="candles">数据 K 线</option><option value="line">收盘折线</option><option value="box">箱线图</option></select><select id="chart-period" aria-label="图表周期"><option value="D">日</option><option value="W">周</option><option value="M">月</option><option value="Y">年</option></select></div>
+    </div>
+    <div class="actions" id="chart-overlays" hidden><label><span>移动均线</span><select id="chart-average"><option value="0">关闭</option><option value="10">SMA 10</option><option value="20">SMA 20</option><option value="50">SMA 50</option></select></label><button id="refresh-chart">刷新历史行情</button></div>
+    <div id="market-frame"></div><canvas class="chart" id="native-chart" aria-label="历史价格图" hidden></canvas><p id="chart-detail" class="sub"></p><small id="chart-source"></small>
+   </div>
+   <div class="panel"><h2 class="section-title">自选股</h2><div id="watch" class="scroll"></div></div>
+  </div>
+  <div>
+   <div class="panel"><h2>模拟订单</h2><p id="order-info" class="sub"></p><div class="actions"><button class="primary" id="buy">模拟买入</button><button class="danger" id="sell">模拟卖出</button></div><label class="sub">交易备注<input id="trade-note" maxlength="500" placeholder="可选"></label><div class="actions"><button id="automation">启用模拟自动止盈止损</button></div><p id="position-info" class="sub"></p></div>
+   <div class="panel"><h2>候选排序</h2><p class="sub">按最近已结束的日线计算。未过阈值时等待。</p><div id="ranks"></div></div>
+  </div>
+ </div>
+ <div class="panel"><h2 class="section-title">当前持仓</h2><div id="positions" class="scroll"></div></div>
+ <div class="panel"><h2>报价模拟挂单</h2><p class="sub">使用当前选中的股票。订单只用提交之后的新报价。每条新报价的成交上限为模拟参数。</p>
+  <div class="fields"><label>方向<select id="paper-side"><option value="buy">买入</option><option value="sell">卖出</option></select></label><label>订单类型<select id="paper-kind"><option value="limit">限价</option><option value="market">市价</option><option value="stop">止损单</option></select></label><label>股数<input id="paper-qty" type="number" step="any" min=".001" value="1"></label><label>触发或限价<input id="paper-price" type="number" step="any" min=".01"></label><label>每条报价最多成交股数<input id="paper-cap" type="number" step="any" min=".001" value=".25"></label></div><button id="paper-submit">提交模拟挂单</button><div id="paper-orders" class="scroll"></div>
+ </div>
+ <div class="panel"><h2 class="section-title">模拟成交记录</h2><div id="log" class="scroll"></div></div>
+</section>
+<section id="research" hidden>
+ <div class="panel"><div class="row"><h2>自选股筛选器</h2><div class="actions"><input id="scan-filter" placeholder="筛选股票代码" aria-label="筛选股票代码"><select id="scan-sort" aria-label="筛选排序"><option value="month">按 20 日涨跌</option><option value="volatility">按波动率</option><option value="spread">按价差</option><option value="change">按日涨跌</option></select></div></div><div class="scroll" id="scan-table"></div></div>
+ <div class="panel"><div class="row"><h2>市场工具</h2><div class="actions"><select id="research-tool" aria-label="市场工具"><option value="screener">美股全市场筛选</option><option value="heatmap">美股热力图</option><option value="calendar">美国经济日历</option><option value="fundamentals">当前股票财务数据</option></select></div></div><div id="research-frame"></div><small><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a> · <a id="research-external" target="_blank" rel="noopener noreferrer">在网站打开</a></small></div>
+ <div class="panel"><h2>季节性、财报与股息</h2><div class="fields"><label>股票代码<input id="company-research-symbol" value="NVDA"></label><label>Alpha Vantage API Key<input id="earnings-key" type="password" autocomplete="off"></label></div><div class="actions"><button id="season-run">分析月度季节性</button><button id="earnings-run">读取公司财报日历</button><button id="dividends-run">读取现金股息历史</button><a href="https://www.tradingview.com/earnings-calendar/" target="_blank" rel="noopener noreferrer">公开财报日历</a></div><div id="company-data" class="scroll"></div></div>
+</section>
+<section id="multichart" hidden>
+ <div class="panel"><h2>多图工作区</h2><div class="fields"><label>股票代码<input id="board-symbols" value="NVDA, MSFT, AAPL, SPY"></label><label>图表周期<select id="board-period"><option value="D">日</option><option value="W">周</option><option value="M">月</option><option value="Y">年</option></select></label><label>同步十字光标<select id="board-sync"><option value="on">开启</option><option value="off">关闭</option></select></label><label>绘图工具<select id="board-tool"></select></label></div>
+ <div class="actions"><button id="board-load" class="primary">加载图表</button><button id="board-undo">撤销最后绘图</button></div><p class="sub">最多 16 个图表。绘图按股票和周期保存在浏览器。</p>
+ <div class="fields"><label>指标目录<select id="indicator-select"></select></label><label>自定义指标名称<input id="indicator-name" placeholder="Spread"></label><label>自定义公式<input id="indicator-expr" placeholder="SMA20 - EMA20"></label></div>
+ <div class="actions"><button id="indicator-add">叠加指标</button><button id="indicator-custom">保存并叠加公式</button></div><div class="actions" id="indicator-active"></div><small>公式支持指标代码、数字和 +、−、×、÷、括号。各指标按独立范围绘制，同一面板显示原始数值。</small></div>
+ <div id="chart-board" class="chart-board"></div>
+</section>
+<section id="replay" hidden>
+ <div class="panel"><h2>逐根历史回放</h2><div class="fields">
+  <label>股票代码<input id="replay-symbols" value="NVDA, MSFT"></label>
+  <label>首个可见交易日<input id="replay-start" type="date" value="2024-01-02"></label>
+  <label>每根最多成交股数<input id="replay-cap" type="number" min=".001" step="any" value="10"></label>
+  <label>图表股票<select id="replay-chart-symbol"></select></label>
+ </div><div class="actions"><button id="replay-load" class="primary">开始新回放</button><button id="replay-step">前进一根</button><button id="replay-play">播放</button></div><p class="sub" id="replay-status"></p><canvas class="chart" id="replay-chart" aria-label="逐根历史回放"></canvas><small>订单最早在下一根 K 线成交。成交量可用时，同时限制为该根成交量的 1%。</small></div>
+ <div class="panel"><h2>回放订单</h2><div class="fields"><label>股票代码<select id="replay-order-symbol"></select></label><label>方向<select id="replay-side"><option value="buy">买入</option><option value="sell">卖出</option></select></label><label>订单类型<select id="replay-kind"><option value="market">市价</option><option value="limit">限价</option><option value="stop">止损单</option></select></label><label>股数<input id="replay-shares" type="number" min=".001" value="1" step="any"></label><label>触发或限价<input id="replay-price" type="number" min=".01" step="any"></label><label>有效期<select id="replay-tif"><option>GTC</option><option>DAY</option></select></label></div><button id="replay-submit">提交回放订单</button><div class="scroll" id="replay-orders"></div><div class="scroll" id="replay-fills"></div></div>
+</section>
+<section id="risk" hidden>
+ <div id="risk-cards" class="cards"></div>
+ <div class="panel"><div class="row"><h2>组合敞口</h2><label>股价下跌压力（%）<input id="risk-shock" type="number" min="0" max="100" value="10"></label></div><p id="risk-summary" class="sub"></p><div id="risk-table" class="scroll"></div></div>
+ <div class="panel"><h2>价格提醒</h2><p class="sub" id="alert-status"></p><div id="alert-terms"></div><div class="fields"><label>条件组合<select id="alert-combine"><option value="all">全部满足</option><option value="any">任一满足</option></select></label><label>通知渠道<select id="alert-channel"><option value="local">本地</option><option value="webhook">Webhook</option><option value="discord">Discord</option><option value="telegram">Telegram</option></select></label></div><div class="actions"><button id="alert-more">添加条件</button><button id="alert-create" class="primary">创建提醒</button><button id="fills-export">下载成交 CSV</button></div><div id="alert-table" class="scroll"></div></div>
+ <div class="panel"><h2>通知连接</h2><p class="sub">保存连接只配置目的地。提醒触发时才发送。连接凭据在重启后清除。</p><div class="fields"><label>通知渠道<select id="destination-kind"><option value="webhook">Webhook</option><option value="discord">Discord</option><option value="telegram">Telegram</option></select></label><label>Webhook URL / Telegram Token<input id="destination-url" type="password" autocomplete="off"></label><label>Telegram Chat ID<input id="destination-chat"></label></div><div class="actions"><button id="destination-save">保存通知连接</button><button id="destination-remove">断开通知连接</button></div><p id="destination-status"></p></div>
+</section>
+<section id="lab" hidden>
+ <div class="panel"><h2>实验参数</h2><p class="sub">固定轮动、动量、均值回归、相对 SPY 强弱、空仓与 SPY 持有使用相同区间。最后 40% 可作为预留评估段，避免反复用该区间选参数。</p>
+  <div class="fields">
+   <label>起始日期<input id="start" type="date" value="2020-01-01"></label>
+   <label>结束日期<input id="end" type="date" value="2025-12-31"></label>
+   <label>评估区间<select id="holdout"><option value="1">最后 40%</option><option value="0">全部区间</option></select></label>
+   <label>未来情景年数<input id="years" type="number" min="1" max="10" value="3"></label>
+   <label>生存底线（本金 %）<input id="floor" type="number" min="1" max="100" value="75"></label>
+   <label>额外账户冲击（%）<input id="shock" type="number" min="0" max="95" value="10"></label>
+   <label>有效试验次数<input id="trials" type="number" min="2" max="100000" value="8"></label>
+  </div>
+  <button id="run" class="primary">运行历史回测与压力测试</button>
+ </div>
+ <div class="panel"><h2>自定义策略规则</h2><p class="sub">使用已结束日线计算百分比信号。通过入场规则后在下一根开盘模拟成交。退出规则与止盈止损共同作用。</p>
+ <div class="fields"><label>入场条件<select id="entry-combine"><option value="all">全部满足</option><option value="any">任一满足</option></select></label><label>退出条件<select id="exit-combine"><option value="all">全部满足</option><option value="any">任一满足</option></select></label></div>
+ <h3>入场规则</h3><div id="entry-rules"></div><button id="entry-add">加入入场条件</button>
+ <h3>退出规则</h3><div id="exit-rules"></div><button id="exit-add">加入退出条件</button><div class="actions"><button class="primary" id="rules-save">保存策略规则</button></div></div>
+ <div class="panel"><div class="row"><h2>历史权益曲线</h2><small id="range"></small></div><canvas class="chart" id="equity-chart" aria-label="历史回测权益"></canvas><div id="comparison" class="scroll"></div></div>
+ <div class="panel"><h2>未来压力情景</h2><p class="sub">对回测账户收益做 10 交易日分块重采样，同时加入设定冲击。曲线为 300 条情景的第 5、50、95 百分位，不是未来价格预测。</p><canvas class="chart" id="future-chart" aria-label="未来压力情景区间"></canvas><p id="scenario"></p></div>
+ <div class="panel"><h2>量化验证</h2><p id="validation-summary" class="sub"></p><h3>交易成本敏感性</h3><div id="cost-check" class="scroll"></div><h3>滚动样本外验证</h3><div id="walk-check" class="scroll"></div></div>
+ <div class="panel"><h2>历史交易流水</h2><div class="actions"><select id="trade-mode" aria-label="流水策略"></select><button id="backtest-export">下载回测交易 CSV</button></div><div id="history-log" class="scroll"></div></div>
+</section>
+<section id="events" hidden>
+ <div class="panel"><h2>事件来源与可用时间</h2><p class="sub">相同日期与规范化标题仅计一次。转载、改写和反向解释仍需人工核对。已绑定的新闻接口可采集最新事件；历史事件可导入带可用时间的 JSON。</p>
+ <div class="actions"><button id="news">抓取 API 新闻</button><input id="events-file" type="file" accept=".json,application/json" aria-label="历史事件 JSON"><button id="events-import">导入事件</button></div>
+ <p class="sub">回测比较相对强弱与「相对强弱 + 事件后首个交易日跳过入场」。它检验新闻过滤是否有增益，适用股票和覆盖数会随数据源变化。</p></div>
+ <div class="panel"><div class="row"><h2>事件记录</h2><small id="duplicates"></small></div><div id="event-list"></div></div>
+</section>
+<section id="settings" hidden>
+ <div class="panel"><h2>策略与账户假设</h2><div id="cfg-fields" class="fields"></div><h2>按股票指定策略</h2><p class="sub">未单独指定的股票沿用默认策略。混合回测按轮动顺序在同一笔资金内分配。</p><div id="strategy-fields" class="fields"></div><button class="primary" id="save">保存策略</button><p class="sub">已开仓的模拟止盈止损按建仓时的设置执行。</p></div>
+ <div class="panel"><h2>行情 API 绑定</h2><p class="sub">Alpaca Basic 免费提供 IEX 美股行情及历史数据，需要免费账户的 Key ID 和 Secret。IEX 只覆盖一个交易所。也可绑定使用同一接口格式的可信 HTTPS 服务。</p>
+  <div class="fields"><label>API 基地址<input id="url" value="https://data.alpaca.markets"></label><label>行情覆盖<select id="feed"><option value="iex">IEX</option><option value="sip">SIP</option><option value="delayed_sip">延迟 SIP</option></select></label><label>Key ID<input id="key" autocomplete="off"></label><label>Secret<input id="secret" type="password" autocomplete="off"></label></div>
+  <div class="actions"><button id="free">使用免费 Alpaca IEX</button><button id="connect" class="primary">测试并绑定</button><button id="disconnect">解除绑定</button></div>
+  <div class="fields"><label>历史起始日期<input id="api-start" type="date" value="2020-01-01"></label><label>历史结束日期<input id="api-end" type="date" value="2025-12-31"></label></div><button id="history">下载自选股及 SPY 日线</button>
+ </div>
+ <div class="panel"><h2>本地数据</h2><p class="sub">CSV 首行格式 <code>symbol,date,open,high,low,close</code>。导入统一拆股口径的数据，并包含 SPY。当前数据集 <span id="data-symbols"></span></p><div class="actions"><input id="csv-file" type="file" accept=".csv,text/csv" aria-label="历史行情 CSV"><button id="csv-import">导入行情</button><button id="demo">加载合成演示数据</button></div></div>
+</section>
+</main>
+<script src="/locale.js"></script>
+<script src="/charts.js"></script>
+<script src="/tools.js"></script>
+<script src="/indicators.js"></script>
+<script src="/workbench.js"></script>
+<script>
+const $ = id => document.getElementById(id), token = '__TOKEN__';
+const labels = {rotation:'固定轮动',momentum:'短期动量',reversion:'均值回归',relative:'相对 SPY 强弱',relative_news:'相对强弱 + 事件过滤',cash:'持有现金',hold:'SPY 买入持有',mixed:'按股票混合策略',rules:'自定义规则'};
+const sources = {none:'未导入行情',demo:'合成演示',csv:'导入历史',api:'API 历史'};
+const exits = {manual:'手动',target:'止盈',stop:'止损',gap:'跳空止损',both:'双触及 · 按止损',timeout:'到期',rule:'自定义规则',queued:'模拟挂单'};
+const tabs = {desk:'交易工作台',research:'市场研究',risk:'组合与提醒',lab:'回测与未来情景',events:'外部事件',settings:'策略与 API',multichart:'多图与指标',replay:'历史回放'};
+const nav = {desk:'看行情、比较候选股并管理模拟持仓。',research:'比较自选股、浏览市场与公司数据。',risk:'监控价格、资金敞口和模拟组合盈亏。',lab:'比较策略、观察回撤并测试资金底线。',events:'检查新闻来源、重复标题和可用时点。',settings:'设定股票池、交易参数与数据连接。',multichart:'并排查看多只股票并同步定位。',replay:'用逐根历史数据练习挂单和成交。'};
+const escape = x => String(x ?? '—').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const money = n => n == null ? '—' : n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+const pct = n => n == null ? '—' : (n*100).toFixed(2)+'%';
+const timeText = x => new Date(x).toLocaleString(document.documentElement.lang,{timeZone:'Asia/Shanghai',hour12:false});
+const table = (heads, rows) => rows.length ? '<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>' : '<p>暂无记录</p>';
+const cells = values => values.map(x=>'<td>'+x+'</td>').join('');
+let state, selected, experiment, tab='desk', pending=0, requestVersion=0;
+let company;
+const configFields = {capital:['初始本金（USD）',1,1e9],max_positions:['最多同时持仓',1,30],exposure:['单股投入上限（权益 %）',1,100],target:['止盈（%）',.01,100],stop:['止损（%）',.01,99],days:['回测最长持有（交易日）',1,252],cost:['单边成本（基点）',0,500],cooldown:['同股再入场等待（交易日）',0,20],threshold:['最低信号（%）',0,50]};
+const modeOptions=(selected)=>[...Object.keys(labels).slice(0,5),...(state?.cfg.rules?['rules']:[])].map(m=>'<option value="'+m+'" '+(m===selected?'selected':'')+'>'+labels[m]+'</option>').join('');
+const enteredSymbols=()=>[...new Set($('symbols').value.toUpperCase().split(/[,，\s]+/).filter(Boolean))];
+
+async function api(action, body) {
+ const res=await fetch('/api/'+action,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Workspace-Token':token},body:JSON.stringify(body)});
+ const data=await res.json();
+ if(!res.ok) throw Error(data.error);
+ return data;
+}
+function action(id, fn) {
+ $(id).onclick=async()=>{
+   const button=$(id);
+   button.disabled=true;
+   pending++; requestVersion++;
+   try { $('notice').textContent='正在处理…'; await fn(); $('notice').textContent='已完成'; }
+   catch(error){$('notice').textContent=error.message;}
+   finally {pending--; button.disabled=false; if(state) render(); translatePage();}
+ };
+}
+async function change(name, body={}){ state=await api(name,body); render(); }
+function draw(id, series, dates) {
+ const canvas=$(id), width=canvas.clientWidth, height=canvas.clientHeight;
+ if(!width || !height) return;
+ const scale=devicePixelRatio||1;
+ canvas.width=width*scale;canvas.height=height*scale;
+ const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
+ const values=series.flatMap(s=>s.data);
+ if(!values.length) {ctx.fillStyle='#9ba8bd';ctx.fillText('暂无图表数据',12,23);return;}
+ const low=Math.min(...values), high=Math.max(...values), pad=Math.max((high-low)*.08,Math.abs(high)*.003,.01);
+ const left=65,right=width-12,top=14,bottom=height-30,min=low-pad,max=high+pad;
+ const x=(i,n)=>left+i/Math.max(n-1,1)*(right-left);
+ const y=v=>bottom-(v-min)/(max-min)*(bottom-top);
+ const colors=getComputedStyle(document.documentElement);
+ ctx.font='11px Segoe UI';ctx.fillStyle=colors.getPropertyValue('--muted');ctx.strokeStyle=colors.getPropertyValue('--line');
+ for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();ctx.fillText(money(v),2,y(v)+4);}
+ if(dates?.length){ctx.fillText(dates[0],left,bottom+20);ctx.textAlign='right';ctx.fillText(dates.at(-1),right,bottom+20);ctx.textAlign='left';}
+ for(const entry of series){
+  ctx.beginPath();ctx.strokeStyle=entry.color;ctx.lineWidth=entry.width||1.6;
+  entry.data.forEach((v,i)=>i?ctx.lineTo(x(i,entry.data.length),y(v)):ctx.moveTo(x(i,entry.data.length),y(v)));
+  ctx.stroke();
+ }
+}
+function render() {
+ if(!state) return;
+ const {cfg,watch,account,connected,source}=state;
+ const positions=Object.values(account.positions);
+ if(!selected) selected=watch[0]?.symbol;
+ const chosen=watch.find(w=>w.symbol===selected), pos=account.positions[selected];
+ const fresh=q=>q && Date.now()-Date.parse(q.t)<=60000 && Date.now()-Date.parse(q.t)>=-5000;
+ const mark=p=>{const w=watch.find(item=>item.symbol===p.symbol);return p.pricing==='api'?(w?.quote?.bp??null):(w?.price??null);};
+ const equity=positions.some(p=>mark(p)==null)?null:positions.reduce((sum,p)=>sum+p.qty*mark(p)*(1-p.cost),account.cash);
+ $('metrics').innerHTML=[['模拟估值',money(equity)],['可用模拟现金',money(account.cash)],['当前持仓',positions.length+' / '+cfg.max_positions]].map(([label,value])=>'<div class="panel"><small>'+label+'</small><div class="big">'+value+'</div></div>').join('');
+ $('chart-title').textContent=company?.name ? company.symbol+' · '+company.name : selected||'价格走势';
+ $('add-symbol').disabled=Boolean(pending||!selected||chosen);
+ if(tab==='desk' && selected) updateMarketChart(company||{symbol:selected},state,api);
+ $('watch').innerHTML=table(['代码','报价中间价 / 历史收盘','历史日涨跌','报价时间（北京时间）'],watch.map(w=>'<tr tabindex="0" data-symbol="'+escape(w.symbol)+'" class="pick '+(w.symbol===selected?'selected':'')+'">'+cells(['<b>'+escape(w.symbol)+'</b>',money(w.price),'<span class="'+(w.change>=0?'pos':'neg')+'">'+pct(w.change)+'</span>',w.quote?timeText(w.quote.t)+(fresh(w.quote)?'':' · 已过期'):'—'])+'</tr>'));
+ $('watch').querySelectorAll('tr.pick').forEach(row=>{const select=()=>{selected=row.dataset.symbol;company=null;render();};row.onclick=select;row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}};});
+ $('order-info').textContent=selected+' · '+(connected?(fresh(chosen?.quote)?'买价 '+money(chosen.quote.ap)+' / 卖价 '+money(chosen.quote.bp):'等待新报价'):(source==='demo'?'按合成收盘价模拟':'请绑定 API 获取报价'));
+ if(state.status) $('order-info').textContent+=' · '+state.status;
+ $('position-info').textContent=pos?'入场 '+money(pos.entry)+' · 止盈 '+money(pos.target)+' · 止损 '+money(pos.stop):'选定 '+translate(labels[cfg.strategy_map[selected]||cfg.mode]||'策略')+' · 单股投入最多 '+cfg.exposure+'%';
+ $('buy').disabled=Boolean(pending||pos||positions.length>=cfg.max_positions||account.cash<=1e-9||!chosen||(connected?!fresh(chosen?.quote):source!=='demo'));
+ $('sell').disabled=Boolean(pending||!pos||(pos.pricing==='api'?!fresh(chosen?.quote):connected));
+ $('positions').innerHTML=table(['股票','策略','股数','入场价','估值参考价','止盈','止损'],positions.map(p=>'<tr>'+cells([escape(p.symbol),labels[p.strategy]||'—',p.qty.toFixed(5),money(p.entry),money(mark(p)),money(p.target),money(p.stop)])+'</tr>'));
+ renderPaperOrders(state,chosen);
+ $('automation').disabled=Boolean(pending||(!connected&&!account.auto));
+ $('automation').textContent=account.auto?'停用模拟自动止盈止损':'启用模拟自动止盈止损';
+ $('ranks').innerHTML=table(['股票','策略','信号','状态'],state.ranks.map(r=>'<tr>'+cells([escape(r.symbol),labels[r.strategy],pct(r.score),r.eligible?(r.strategy==='relative_news'?'待核对事件':'候选'):'等待'])+'</tr>'));
+ $('log').innerHTML=table(['时间（北京时间）','股票','方向','成交价','数量','现金','原因','交易备注'],account.log.slice().reverse().map(t=>'<tr>'+cells([timeText(t.time),escape(t.symbol),t.side==='buy'?'买入':'卖出',money(t.price),t.qty.toFixed(5),money(t.cash),exits[t.reason],'<span data-user-text>'+escape(t.note||'—')+'</span>'])+'</tr>'));
+ $('duplicates').textContent='已过滤重复记录 '+state.duplicates+' 条';
+ $('event-list').innerHTML=state.news.length?state.news.map(e=>{let link='';try{const u=new URL(e.url);if(u.protocol==='https:')link=' <a target="_blank" rel="noopener noreferrer" href="'+escape(u.href)+'">原文 ↗</a>';}catch{}return '<div class="item"><strong>'+escape(e.headline)+'</strong>'+link+'<p>'+escape(e.symbols.join(', '))+' · '+escape(e.source)+' · '+(e.historical?'历史导入':'API 采集')+'</p><small>发布 '+timeText(e.published)+' · 可用 '+timeText(e.available)+'</small></div>';}).join(''):'<p>尚未采集事件。</p>';
+ $('data-symbols').textContent=state.symbols.join(', ');
+ if(tab==='lab') showExperiment();
+ if(tab==='research') renderResearch(state,company||{symbol:selected});
+ if(tab==='risk') renderRisk(state);
+ translatePage();
+}
+function setupFields(){
+ const cfg=state.cfg;
+ $('cfg-fields').innerHTML='<label>美股代码（逗号隔开）<input id="symbols" value="'+escape(cfg.symbols.join(','))+'"></label>'+Object.entries(configFields).map(([k,[label,min,max]])=>'<label>'+label+'<input id="cfg-'+k+'" type="number" step="any" min="'+min+'" max="'+max+'" value="'+cfg[k]+'"></label>').join('')+'<label>默认策略<select id="mode">'+modeOptions(cfg.mode)+'</select></label>';
+ const controls=$('strategy-fields');
+ const update=mapping=>{controls.innerHTML=enteredSymbols().map(s=>'<label>'+escape(s)+'<select data-symbol="'+escape(s)+'"><option value="">沿用默认</option>'+modeOptions(mapping[s])+'</select></label>').join('');};
+ update(cfg.strategy_map);
+ $('symbols').oninput=()=>update({...cfg.strategy_map,...strategyMap()});
+}
+const strategyMap=()=>Object.fromEntries([...$('strategy-fields').querySelectorAll('select[data-symbol]')].filter(s=>s.value).map(s=>[s.dataset.symbol,s.value]));
+const palette=['#376ac8','#147e60','#b06727','#9146bb','#b42e6b','#59667a','#2b8a9e','#978324','#9e454a'];
+function showExperiment(){
+ if(!experiment) return;
+ const {runs,scenario}=experiment;
+ $('range').textContent=experiment.start+' 至 '+experiment.end+' · '+sources[experiment.source];
+ draw('equity-chart',runs.map((r,i)=>({data:r.curve.map(p=>p[1]),color:palette[i]})),[experiment.start,experiment.end]);
+ $('comparison').innerHTML=table(['策略','净收益','最大回撤','退出笔数','持仓过夜占比','平均已平仓盈亏'],runs.map((r,i)=>'<tr>'+cells(['<span style="color:'+palette[i]+'">●</span> '+labels[r.mode],pct(r.stats.net),pct(r.stats.drawdown),r.stats.trades,pct(r.stats.exposure),money(r.stats.mean_pnl)])+'</tr>'));
+ draw('future-chart',scenario?[1,2,3].map((k,i)=>({data:scenario.bands.map(p=>p[k]),color:i===1?'#86acff':'#546fa4',width:i===1?2.5:1.3})):[],['起点',experiment.years+' 年']);
+ $('scenario').textContent=scenario?labels[experiment.scenario_mode]+' · 跌破本金 '+experiment.floor+'% 的情景占比 '+pct(scenario.breach)+' · 事件过滤覆盖 '+experiment.news_days+' 个股票交易日':'数据不足，无法运行压力测试。';
+ const mode=$('trade-mode').value;
+ $('trade-mode').innerHTML=runs.map(r=>'<option value="'+r.mode+'">'+labels[r.mode]+'</option>').join('');
+ if(runs.some(r=>r.mode===mode)) $('trade-mode').value=mode;
+ showHistory();
+ renderValidation(experiment.diagnostic);
+}
+function showHistory(){
+ const trades=experiment?.runs.find(r=>r.mode===$('trade-mode').value)?.trades||[];
+ $('history-log').innerHTML=table(['股票','入场日','退出日','入场价','退出价','盈亏','原因'],trades.slice().reverse().map(t=>'<tr>'+cells([escape(t.symbol),t.entered,t.day,money(t.entry),money(t.exit),money(t.pnl),exits[t.reason]])+'</tr>'));
+}
+$('trade-mode').onchange=showHistory;
+document.querySelectorAll('nav button').forEach(button=>button.onclick=()=>{
+ if(tab==='replay')pauseReplay();
+ tab=button.dataset.tab;
+ for(const section of document.querySelectorAll('main>section')) section.hidden=section.id!==tab;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===button));
+ $('title').textContent=tabs[tab];$('subtitle').textContent=nav[tab];render();
+ if(tab==='multichart')boardRender();
+ if(tab==='replay')showReplay();
+});
+action('add-symbol',async()=>{await change('watch',{symbol:selected});setupFields();});
+for(const id of ['chart-kind','chart-period','chart-average']) $(id).onchange=render;
+$('refresh-chart').onclick=()=>{marketChart.key='';render();};
+setupCompanySearch(api,item=>{company=item;selected=item.symbol;render();});
+for(const id of ['scan-filter','scan-sort','research-tool','risk-shock']) $(id).oninput=render;
+$('fills-export').onclick=()=>downloadCSV('paper-fills.csv',state?.account.log||[],['time','symbol','side','qty','price','cash','reason','strategy','note']);
+$('backtest-export').onclick=()=>downloadCSV('backtest-trades.csv',experiment?.runs.find(r=>r.mode===$('trade-mode').value)?.trades||[],['symbol','strategy','entered','day','entry','exit','pnl','reason']);
+for(const side of ['buy','sell']) action(side,async()=>{await change(side,{symbol:selected,note:$('trade-note').value});$('trade-note').value='';});
+action('automation',()=>change('auto',{enabled:!state.account.auto}));
+action('save',async()=>{
+ const cfg=Object.fromEntries(Object.keys(configFields).map(k=>[k,$('cfg-'+k).value]));
+ await change('settings',{...cfg,mode:$('mode').value,symbols:enteredSymbols(),strategy_map:strategyMap()});
+ setupFields();
+});
+action('connect',async()=>{await change('connect',Object.fromEntries(['url','feed','key','secret'].map(k=>[k,$(k).value])));$('secret').value='';});
+$('free').onclick=()=>{$('url').value='https://data.alpaca.markets';$('feed').value='iex';$('key').focus();};
+action('disconnect',()=>change('disconnect'));
+action('history',()=>change('history',{start:$('api-start').value,end:$('api-end').value}));
+action('news',()=>change('news'));
+action('demo',()=>change('demo'));
+for(const [kind,id,endpoint] of [['csv','csv-file','csv'],['events','events-file','events']]){
+ action(kind+'-import',async()=>{const file=$(id).files[0];if(!file)throw Error('请选择文件');await change(endpoint,{data:await file.text()});});
+}
+action('run',async()=>{
+ const params=Object.fromEntries(['start','end','years','floor','shock','trials'].map(k=>[k,$(k).value]));
+ const source=state.source;
+ experiment={...await api('research',{...params,holdout:$('holdout').value==='1'}),...Object.fromEntries(['years','floor'].map(k=>[k,params[k]])),source};
+ showExperiment();
+});
+async function sync(){
+ if(pending) return;
+ const version=requestVersion;
+ try{
+  const data=await api('state');
+  if(version!==requestVersion || pending) return;
+  const initial=!state;state=data;
+  if(initial){setupFields();setupRules(state.cfg.rules);}
+  render();
+ }catch(error){$('notice').textContent=error.message;}
+}
+setupWorkbench();
+setupLocale(render);
+sync();setInterval(sync,5000);window.addEventListener('resize',render);
+</script>
+</html>
